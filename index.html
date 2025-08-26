@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Buscar Filmes</title>
+    <link rel="icon" href="favicon.ico">
+</head>
+<body>
+    <h1>Busque seu filme agora</h1>
+    <div class="searchBox">
+        <input type="text" class="searchInput" id="filme" placeholder="Digite o título do filme">
+        <button class="searchButton" onclick="buscarFilmes()">Buscar</button>
+    </div>
+    <div id="resultado"></div>
+ 
+    <script src="api.js"></script>
+</body>
+</html>
+ 
+ 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+ 
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+ 
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 300px;
+}
+ 
+button {
+    padding: 10px 15px;
+    background-color: #1f2fe1;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+ 
+button:hover {
+    background-color: #03184e;
+}
+ 
+#result {
+    margin-top: 20px;
+}
+ 
+ 
+ 
+async function buscarFilmes(){ // aqui a ideia é buscar filmes na API, esse Async significa que ele vai funcionar de forma assincrona permitindo o uso de await dentro da função
+    const filmes = document.getElementById('filme').value; // aqui estamos puxando o valor do que a pessoa digitou
+    const resultado = document.getElementById('resultado');
+ 
+    try {
+        const apiKey = '76d952f4' // Sua API Key
+ 
+        const resposta = await fetch(`https://www.omdbapi.com/?t=${encodeURIComponent(filmes)}&apikey=${apiKey}`);
+        const dados = await resposta.json();
+ 
+        resultado.innerHTML = `
+            <h2>${dados.Title}</h2>
+            <p>${dados.Plot}</p>
+            <img src="${dados.Poster}" alt="${dados.Title}">
+        `;
+ 
+    } catch (error) {
+        resultado.innerHTML = 'Erro ao buscar filmes: ';
+    }
+ 
+    //resultado.innerHTML = `${filmes}`
+ 
+ 
+    /* PARA ENTENDER:
+    A RESPOSTA EM JSON QUE VEM DO BANCO DE DADOS DOS FILMES CHEGA ASSIM, AI VOCÊ PODE FILTRAR DE ACORDO COM O QUE GOSTARIA DE VER
+    {"Title":"Rio",
+    "Year":"2011",
+    "Rated":"G",
+    "Released":"15 Apr 2011",
+    "Runtime":"96 min",
+    "Genre":"Animation, Adventure, Comedy",
+    "Director":"Carlos Saldanha",
+    "Writer":"Carlos Saldanha, Earl Richey Jones, Todd R. Jones",
+    "Actors":"Jesse Eisenberg, Anne Hathaway, George Lopez",
+    "Plot":"When Blu, a domesticated macaw from small-town Minnesota, meets the fiercely independent Jewel, he takes off on an adventure to
+    Rio de Janeiro with the bird of his dreams.",
+    "Language":"English, Portuguese, Arabic, Spanish, Brazilian Sign ",
+    "Country":"United States, United Kingdom",
+    "Awards":"Nominated for 1 Oscar. 3 wins & 31 nominations total",
+    "Poster":"https://m.media-amazon.com/images/M/MV5BMTU2MDY3MzAzMl5BMl5BanBnXkFtZTcwMTg0NjM5NA@@._V1_SX300.jpg",
+    "Ratings":[{"Source":"Internet Movie Database","Value":"6.9/10"},{"Source":"Rotten Tomatoes","Value":"72%"},{"Source":"Metacritic","Value":"63/100"}],
+    "Metascore":"63",
+    "imdbRating":"6.9",
+    "imdbVotes":"263,537",
+    "imdbID":"tt1436562",
+    "Type":"movie",
+    "DVD":"N/A",
+    "BoxOffice":"$143,619,809",
+    "Production":"N/A",
+    "Website":"N/A",
+    "Response":"True"}
+    */
+}
